@@ -219,7 +219,7 @@
       devShells.${system} = rec {
         default = native;
 
-        native = pkgs.haskellPackages.developPackage {
+        native = (pkgs.haskellPackages.developPackage {
           root = ./frontend;
           returnShellEnv = true;
           withHoogle = false;
@@ -233,7 +233,11 @@
               pkgs.just
               pkgs.nodejs
             ];
-        };
+        }).overrideAttrs (old: {
+          shellHook = (old.shellHook or "") + ''
+            ln -sfn ${diverk-npm-deps}/node_modules static/src/node_modules
+          '';
+        });
 
         # `nix develop .#wasm` — WASM + Android build shell.
         # shellFor pre-populates GHC_PACKAGE_PATH with WASM-compiled packages
