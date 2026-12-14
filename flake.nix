@@ -80,18 +80,18 @@
       diverk-mobile-deps = pkgs.buildNpmPackage {
         name = "diverk-mobile-deps";
         src = ./mobile;
-        npmDepsHash = "sha256-P5A6g8l9VQyu59kpZ+s1wcsMFQpXUTkUM9+FVn2ACpU=";
+        npmDepsHash = "sha256-wNwi0lxs+/onXa8JBCwzVPOCIqw9P2HG14K0EOsdB30=";
         dontBuild = true;
         installPhase = "mkdir $out && cp -r node_modules $out/node_modules";
       };
 
       # --- Android SDK (lazy: only built when the `android` shell is used) ---
-      # Versions match what a Capacitor 6/7 project targets (AGP 8, JDK 17,
-      # compileSdk 36). Re-align these with mobile/android after `cap add`.
+      # Versions match what a Capacitor 9 project targets (AGP 9, JDK 21,
+      # compileSdk 37). Re-align these with mobile/android after `cap add`.
       androidSdk =
         (pkgs.androidenv.composeAndroidPackages {
-          platformVersions = [ "34" "35" "36" ];
-          buildToolsVersions = [ "34.0.0" "35.0.0" "36.0.0" ];
+          platformVersions = [ "35" "36" "37.0" ];
+          buildToolsVersions = [ "35.0.0" "36.0.0" "37.0.0" ];
         }).androidsdk;
       androidSdkRoot = "${androidSdk}/libexec/android-sdk";
 
@@ -138,11 +138,11 @@
           pname = "diverk-android";
           version = "1.0";
           src = ./mobile;
-          nativeBuildInputs = [ pkgs.gradle pkgs.nodejs pkgs.jdk17 androidSdk ];
+          nativeBuildInputs = [ pkgs.gradle_9 pkgs.nodejs pkgs.jdk21 androidSdk ];
           ANDROID_SDK_ROOT = androidSdkRoot;
           ANDROID_HOME = androidSdkRoot;
-          JAVA_HOME = "${pkgs.jdk17.home}";
-          GRADLE_OPTS = "-Dorg.gradle.project.android.aapt2FromMavenOverride=${androidSdkRoot}/build-tools/36.0.0/aapt2";
+          JAVA_HOME = "${pkgs.jdk21.home}";
+          GRADLE_OPTS = "-Dorg.gradle.project.android.aapt2FromMavenOverride=${androidSdkRoot}/build-tools/37.0.0/aapt2";
 
           # To add the output of the cache to cachix
           # $ nix build .#android-release-aab.mitmCache
@@ -162,7 +162,9 @@
             rm -rf android/app/src/main/assets/public \
                    android/capacitor-cordova-android-plugins \
                    android/capacitor.settings.gradle
-            ln -s ${diverk-mobile-deps}/node_modules node_modules
+            # Gradle 9 needs a writable directory for the capacitor-android project
+            cp -r ${diverk-mobile-deps}/node_modules node_modules
+            chmod -R u+w node_modules
             mkdir -p ../frontend
             cp -rL --no-preserve=mode ${default} ../frontend/dist
             npm run copy
@@ -191,7 +193,7 @@
       # sandbox during `nix build .#android-release-aab` (replay mode).
       # useBwrap = false: bwrap's --clearenv drops /etc, breaking cap sync's
       # os.userInfo() call inside the update script.
-      android-gradle-deps = pkgs.gradle.fetchDeps {
+      android-gradle-deps = pkgs.gradle_9.fetchDeps {
         pkg = systemPackages.android-release-aab;
         data = ./mobile/deps.json;
         useBwrap = false;
@@ -234,11 +236,11 @@
             pkgs.bundletool
             pkgs.esbuild
             pkgs.git
-            pkgs.gradle
+            pkgs.gradle_9
             pkgs.haskellPackages.cabal-gild
             pkgs.haskellPackages.ghcid
             pkgs.haskellPackages.ormolu
-            pkgs.jdk17
+            pkgs.jdk21
             pkgs.just
             pkgs.cabal-install
             pkgs.nodejs
@@ -252,9 +254,12 @@
           shellHook = ''
             ln -sfn ${diverk-npm-deps}/node_modules static/src/node_modules
             ln -sfn ${diverk-frontend-deps}/node_modules frontend/node_modules
-            ln -sfn ${diverk-mobile-deps}/node_modules mobile/node_modules
-            export JAVA_HOME="${pkgs.jdk17.home}"
-            export GRADLE_OPTS="-Dorg.gradle.project.android.aapt2FromMavenOverride=${androidSdkRoot}/build-tools/36.0.0/aapt2 $GRADLE_OPTS"
+            # Gradle 9 needs a writable directory for the capacitor-android project
+            rm -rf mobile/node_modules
+            cp -r ${diverk-mobile-deps}/node_modules mobile/node_modules
+            chmod -R u+w mobile/node_modules
+            export JAVA_HOME="${pkgs.jdk21.home}"
+            export GRADLE_OPTS="-Dorg.gradle.project.android.aapt2FromMavenOverride=${androidSdkRoot}/build-tools/37.0.0/aapt2 $GRADLE_OPTS"
           '';
         };
 

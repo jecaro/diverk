@@ -7,10 +7,10 @@
     "copy": "cap sync android"
   },
   "dependencies": {
-    "@capacitor/android": "^6",
-    "@capacitor/core": "^6"
+    "@capacitor/android": "^9",
+    "@capacitor/core": "^9"
   },
   "devDependencies": {
-    "@capacitor/cli": "^6"
+    "@capacitor/cli": "^9"
   }
 }
