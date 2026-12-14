@@ -78,7 +78,7 @@
       diverk-npm-deps = pkgs.buildNpmPackage {
         name = "diverk-npm-deps";
         src = ./static/src;
-        npmDepsHash = "sha256-DDKNL2xJMPG7BpsN1Nnpz4EVnOL+PeirStMWkwORg5Y=";
+        npmDepsHash = "sha256-SV5smBTEQBxzv78R0v4AkcPKbyMEhtOQmTN58tPCHFM=";
         dontBuild = true;
         installPhase = "mkdir $out && cp -r node_modules $out/node_modules";
       };
@@ -96,7 +96,7 @@
       diverk-mobile-deps = pkgs.buildNpmPackage {
         name = "diverk-mobile-deps";
         src = ./mobile;
-        npmDepsHash = "sha256-qnHbGGp1JUeD5PvLCAWXhklaXNE1S7SgZCSRxR0DXk8=";
+        npmDepsHash = "sha256-P5A6g8l9VQyu59kpZ+s1wcsMFQpXUTkUM9+FVn2ACpU=";
         dontBuild = true;
         installPhase = "mkdir $out && cp -r node_modules $out/node_modules";
       };
