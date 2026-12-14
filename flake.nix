@@ -87,7 +87,7 @@
       diverk-frontend-deps = pkgs.buildNpmPackage {
         name = "diverk-frontend-deps";
         src = ./frontend;
-        npmDepsHash = "sha256-juxYJBlvRu7U5ZiuyLA8dGSY+8v8OQ4J38M8/m3jqlc=";
+        npmDepsHash = "sha256-EW3uMHeaumBb2i5Xra2zueuMu4nEkKu5l5ZlZd5c89w=";
         dontBuild = true;
         installPhase = "mkdir $out && cp -r node_modules $out/node_modules";
       };
