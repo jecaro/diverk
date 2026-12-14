@@ -4,7 +4,7 @@
   "private": true,
   "description": "Web shell for the Diverk WASM SPA",
   "devDependencies": {
-    "@bjorn3/browser_wasi_shim": "^0.3.0",
-    "esbuild": "^0.24.0"
+    "@bjorn3/browser_wasi_shim": "^0.4.2",
+    "esbuild": "^0.28.2"
   }
 }
