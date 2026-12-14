@@ -30,25 +30,9 @@
 
       wasmHaskellPkgs = wasmPkgs.haskell.packages.ghc914.extend (
         hfinal: hprev: {
-          # parser-regex-0.3.0.0 bounds ghc-bignum < 1.4 but GHC 9.14 ships 1.4.
-          # jsaddle-0.9.9.3 bounds time < 1.15 but GHC 9.14 ships 1.15.
-          # jailbreak-cabal can't strip these because they're inside conditional
-          # `if impl(ghc ...)` blocks, so we patch them directly.
-          parser-regex = wasmPkgs.haskell.lib.overrideCabal hprev.parser-regex (old: {
-            prePatch = (old.prePatch or "") + ''
-              substituteInPlace parser-regex.cabal \
-                --replace-fail 'ghc-bignum >= 1.1 && < 1.4' 'ghc-bignum >= 1.1'
-            '';
-          });
-
-          jsaddle = wasmPkgs.haskell.lib.overrideCabal hprev.jsaddle (old: {
-            prePatch = (old.prePatch or "") + ''
-              substituteInPlace jsaddle.cabal \
-                --replace-fail 'time >=1.5.0.1 && <1.15' 'time >= 1.5.0.1'
-            '';
-          });
-
           # reflex-dom-core-0.8.1.4 bounds template-haskell < 2.24 but GHC 9.14 ships 2.24.
+          # jailbreak-cabal can't strip it because it's inside a conditional
+          # block, so we patch it directly.
           reflex-dom-core = wasmPkgs.haskell.lib.overrideCabal hprev.reflex-dom-core (old: {
             prePatch = (old.prePatch or "") + ''
               substituteInPlace reflex-dom-core.cabal \
