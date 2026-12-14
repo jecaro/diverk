@@ -131,6 +131,9 @@ executable frontend
       warp,
       websockets,
 
+    -- warp needs the threaded runtime's timer manager
+    ghc-options: -threaded
+
 test-suite tests
   import: defaults
   type: exitcode-stdio-1.0
