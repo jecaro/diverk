@@ -16,9 +16,9 @@ out="${1:-$(cd .. && pwd)/out}"
 
 mkdir -p "$out/css" "$out/fontawesome/css"
 
-# Tailwind (base/components/utilities) + daisyui + autoprefixer + cssnano.
-# tailwind.config.js scans ../../frontend/**/*.hs to purge unused classes.
-npx postcss css/styles.css -o "$out/css/styles.css"
+# Tailwind + daisyui + typography, configured in css/styles.css, which
+# scans frontend/src for the classes in use.
+npx @tailwindcss/cli -i css/styles.css -o "$out/css/styles.css" --minify
 
 # FontAwesome, straight from its npm package.
 fa=node_modules/@fortawesome/fontawesome-free

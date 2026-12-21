@@ -150,7 +150,7 @@ searchInput keywords = elClass "form-control" "flex-1" $ do
             & initialAttributes
             .~ ( "placeholder" =: "Keywords"
                    <> "type" =: "text"
-                   <> "class" =: "input input-bordered w-full"
+                   <> "class" =: "input w-full h-12 text-base"
                )
         )
     unwrap = (Monad.join *** switchDyn) . splitDynPure

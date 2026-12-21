@@ -9,7 +9,7 @@ import qualified Widget.Icon as Icon
 widget :: (DomBuilder t m) => m () -> m ()
 widget =
   elAttr "div" $
-    "class" =: "navbar sticky shadow top-0 flex px-4 gap-2 bg-base-200"
+    "class" =: "navbar sticky shadow-sm top-0 flex px-4 gap-2 bg-base-200"
       <> "style" =: "padding-top: calc(env(safe-area-inset-top) + 0.5rem)"
 
 menu ::
@@ -29,9 +29,8 @@ menu enableSearch = do
             =: Text.unwords
               [ "mt-3",
                 "p-2",
-                "shadow",
+                "shadow-sm",
                 "menu",
-                "menu-compact",
                 "dropdown-content",
                 "rounded-box",
                 "bg-base-200"
@@ -56,7 +55,7 @@ menu enableSearch = do
       Route.set $ Route.Push route <$ evClickIfRouteEnable
 
     liClass True = mempty
-    liClass False = "disabled"
+    liClass False = "menu-disabled"
 
     -- Compare route constructors, ignoring payloads
     sameRoute Route.Home Route.Home = True

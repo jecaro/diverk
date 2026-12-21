@@ -42,18 +42,27 @@ error ::
   ) =>
   Text.Text -> m ()
 error msg = do
-  elClass "div" "p-4" $
-    elClass "div" (Text.unwords ["alert", "alert-error", "shadow-lg"]) $
-      do
+  elClass "div" "p-4"
+    $ elClass
+      "div"
+      ( Text.unwords
+          [ "alert",
+            "alert-error",
+            "alert-vertical",
+            "sm:alert-horizontal",
+            "shadow-lg"
+          ]
+      )
+    $ do
+      elClass "div" "flex items-center gap-2" $ do
+        Icon.iconClass Icon.infoName mempty
         el "div" $ do
-          Icon.iconClass Icon.infoName mempty
-          el "div" $ do
-            elClass "h3" "font-bold" $ text "An error occurred "
-            elClass "div" "text-xs" $ text msg
-        el "div" $ do
-          dyRoute <- Route.ask
-          dyn_ $ ffor dyRoute $ \route ->
-            Route.link (Route.Replace route) $ text "try again"
+          elClass "h3" "font-bold" $ text "An error occurred "
+          elClass "div" "text-xs" $ text msg
+      el "div" $ do
+        dyRoute <- Route.ask
+        dyn_ $ ffor dyRoute $ \route ->
+          Route.link (Route.Replace route) $ text "try again"
 
 card :: (DomBuilder t m) => m a -> m a
 card =
@@ -66,7 +75,7 @@ card =
             "md:rounded-lg",
             "md:bg-base-200",
             "md:max-w-md",
-            "md:shadow",
+            "md:shadow-sm",
             "w-screen",
             "w-full",
             "mx-auto",
