@@ -62,7 +62,7 @@
       diverk-npm-deps = pkgs.buildNpmPackage {
         name = "diverk-npm-deps";
         src = ./static/src;
-        npmDepsHash = "sha256-SV5smBTEQBxzv78R0v4AkcPKbyMEhtOQmTN58tPCHFM=";
+        npmDepsHash = "sha256-zVYhrEQkvdLTdTC8VsEmtcbDkbvS9ATl0/23EpxxbTA=";
         dontBuild = true;
         installPhase = "mkdir $out && cp -r node_modules $out/node_modules";
       };

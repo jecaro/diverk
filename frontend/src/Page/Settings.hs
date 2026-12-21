@@ -148,20 +148,19 @@ page mbConfig =
             -- Dont default with the system when we have a value in the config
             | Maybe.isJust mbDarkMode = never
             | otherwise = evSystemDarkMode
-      elClass "div" "form-control" $
-        elClass "label" "label cursor-pointer" $ do
-          elClass "span" "label-text" $
-            text "Dark mode"
-          _inputElement_checked
-            <$> inputElement
-              ( def
-                  & inputElementConfig_initialChecked
-                  .~ darkModeFromConfig
-                  & inputElementConfig_setChecked
-                  .~ evSystemDarkModeWhenNotSet
-                  & initialAttributes
-                  .~ ("class" =: "toggle" <> "type" =: "checkbox")
-              )
+      elClass "label" (Text.unwords [labelClasses, "cursor-pointer"]) $ do
+        elClass "span" "text-sm" $
+          text "Dark mode"
+        _inputElement_checked
+          <$> inputElement
+            ( def
+                & inputElementConfig_initialChecked
+                .~ darkModeFromConfig
+                & inputElementConfig_setChecked
+                .~ evSystemDarkModeWhenNotSet
+                & initialAttributes
+                .~ ("class" =: "toggle" <> "type" =: "checkbox")
+            )
 
     saveButton dyEnable = do
       (ev, _) <-
@@ -208,9 +207,9 @@ inputWidget ::
   Maybe Text.Text ->
   m (Dynamic t Text.Text)
 inputWidget inputType label mandatory placeholder initialValue valid evValid mbHelp =
-  elClass "div" "form-control w-full" $ do
-    elAttr "label" ("class" =: "label" <> "for" =: inputId) $
-      elClass "span" "label-text" $
+  elClass "div" "flex flex-col w-full" $ do
+    elAttr "label" ("class" =: labelClasses <> "for" =: inputId) $
+      elClass "span" "text-sm" $
         text inputLabel
 
     dyInput <- elClass "div" "relative" $ do
@@ -270,14 +269,14 @@ inputWidget inputType label mandatory placeholder initialValue valid evValid mbH
 
     elHelp Nothing = pure ()
     elHelp (Just help) =
-      elClass "label" "label" $
-        elClass "span" "label-text-alt" $
+      elClass "label" labelClasses $
+        elClass "span" "text-xs" $
           text help
 
 inputClasses :: InputType -> Bool -> Text.Text
 inputClasses inputType valid =
   Text.unwords $
-    ["input", "input-bordered", "w-full"]
+    ["input", "w-full", "h-12", "text-base"]
       <> validClasses valid
       <> inputTypeClasses inputType
   where
@@ -287,5 +286,10 @@ inputClasses inputType valid =
     inputTypeClasses MkPassword = ["pr-10"]
     inputTypeClasses MkText = mempty
 
+labelClasses :: Text.Text
+labelClasses =
+  Text.unwords
+    ["flex", "items-center", "justify-between", "px-1", "py-2", "select-none"]
+
 buttonClasses :: Text.Text
-buttonClasses = Text.unwords ["w-full", "btn", "btn-primary"]
+buttonClasses = Text.unwords ["w-full", "h-12", "btn", "btn-primary", "uppercase"]
