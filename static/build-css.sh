@@ -24,6 +24,8 @@ npx postcss css/styles.css -o "$out/css/styles.css"
 fa=node_modules/@fortawesome/fontawesome-free
 # --no-preserve=mode because node_modules is a nix store symlink (read-only files)
 cp --no-preserve=mode "$fa/css/all.min.css" "$out/fontawesome/css/all.css"
+# Remove first, cp -r into an existing directory would nest the copy
+rm -rf "$out/fontawesome/webfonts"
 cp -r --no-preserve=mode "$fa/webfonts" "$out/fontawesome/webfonts"
 
 echo "css built into $out ($(du -h "$out/css/styles.css" | cut -f1) styles.css)"

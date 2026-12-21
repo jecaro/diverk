@@ -31,6 +31,8 @@ esbuild index.js --bundle --format=esm \
   --external:./ghc_wasm_jsffi.js --outfile=dist/index.js
 
 if [ -d ../static/out ]; then
+  # Remove first, cp -r into an existing directory would nest the copy
+  rm -rf dist/css dist/fontawesome
   # --no-preserve=mode because static/out may contain read-only files from the nix store
   cp -rL --no-preserve=mode ../static/out/css dist/css
   cp -rL --no-preserve=mode ../static/out/fontawesome dist/fontawesome
