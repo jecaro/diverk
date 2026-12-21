@@ -36,16 +36,17 @@ head = do
     )
     blank
 
+  -- Absolute paths: mainWidgetWithHead drops the <base href="/"> of index.html
   elAttr
     "link"
-    ( "href" =: "css/styles.css"
+    ( "href" =: "/css/styles.css"
         <> "type" =: "text/css"
         <> "rel" =: "stylesheet"
     )
     blank
   elAttr
     "link"
-    ( "href" =: "fontawesome/css/all.css"
+    ( "href" =: "/fontawesome/css/all.css"
         <> "type" =: "text/css"
         <> "rel" =: "stylesheet"
     )
