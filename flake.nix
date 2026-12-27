@@ -80,7 +80,7 @@
       diverk-mobile-deps = pkgs.buildNpmPackage {
         name = "diverk-mobile-deps";
         src = ./mobile;
-        npmDepsHash = "sha256-wNwi0lxs+/onXa8JBCwzVPOCIqw9P2HG14K0EOsdB30=";
+        npmDepsHash = "sha256-TL6Gwqnki+17rkqdGAL5C1CDZlEjKtRD1rEjn1rJ+V8=";
         dontBuild = true;
         installPhase = "mkdir $out && cp -r node_modules $out/node_modules";
       };

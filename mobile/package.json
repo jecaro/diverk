@@ -1,6 +1,5 @@
 {
   "name": "diverk-mobile",
-  "version": "1.5.0",
   "private": true,
   "description": "Capacitor Android wrapper for the Diverk WASM SPA.",
   "scripts": {
