@@ -44,6 +44,11 @@ android {
         }
     }
     buildTypes {
+        // Installable next to the release app
+        debug {
+            applicationIdSuffix ".debug"
+            versionNameSuffix "-debug"
+        }
         release {
             if (hasKeystore) { signingConfig signingConfigs.release }
             minifyEnabled false
